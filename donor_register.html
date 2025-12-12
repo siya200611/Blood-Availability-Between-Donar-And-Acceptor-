@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Donor Registration</h2>
+
+<form class="form-card" method="POST" onsubmit="return validateDonorForm();">
+    <div class="form-group">
+        <label>Name *</label>
+        <input type="text" name="name" id="donor_name" required />
+    </div>
+
+    <div class="form-group">
+        <label>Age *</label>
+        <input type="number" name="age" id="donor_age" min="18" max="65" required />
+    </div>
+
+    <div class="form-group">
+        <label>Gender</label>
+        <select name="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Blood Group *</label>
+        <select name="blood_group" id="donor_blood_group" required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Phone *</label>
+        <input type="tel" name="phone" id="donor_phone" required />
+    </div>
+
+    <div class="form-group">
+        <label>City *</label>
+        <input type="text" name="city" id="donor_city" required />
+    </div>
+
+    <div class="form-group">
+        <label>Last Donation Date</label>
+        <input type="date" name="last_donation_date" />
+    </div>
+
+    <div class="form-group checkbox">
+        <label>
+            <input type="checkbox" name="is_available" checked />
+            Currently available to donate
+        </label>
+    </div>
+
+    <button class="btn primary" type="submit">Register as Donor</button>
+</form>
+{% endblock %}
